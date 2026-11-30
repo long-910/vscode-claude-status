@@ -139,7 +139,8 @@
 ## 隐私与网络
 
 **令牌费用在本地计算**，只读取 `~/.claude/projects/**/*.jsonl`（或 `claudeStatus.claudeHome`），不会上传任何内容。
-只有 Claude.ai 订阅的速率限制 % 需要联网；按量付费方案从不调用 API。
+只有 Claude.ai 订阅的速率限制 % 需要联网；按量付费方案从不调用 API。扩展读取、写入和发送的全部内容见
+[SECURITY.md](SECURITY.md)（英文）。
 
 > [!NOTE]
 > **API 调用极少，且仅在 Claude Code 活跃期间发生。**
@@ -153,6 +154,18 @@
 > **费用为估算值**，按 Anthropic 的 API 标价（2026-10-31 核对）计算。不含协议折扣、席位费以及合作平台（Bedrock / Vertex）
 > 的定价。比内置费率表更新的模型按同系列最新费率估算；可通过 `claudeStatus.pricing.modelOverrides` 设置准确费率 —
 > 参见 [docs/PRICING.md](docs/PRICING.md)（英文）。
+
+### 统计范围
+
+两类数字来源不同，因此不一定同步变化：
+
+| | 来源 | 范围 |
+|---|---|---|
+| **速率限制 %**（5h / 7d） | Anthropic（整个账户） | 计入方案限额的所有使用 — 所有电脑上的 Claude Code，以及 Claude 应用（网页、桌面、移动端） |
+| **费用**（$） | **本机**的 Claude Code 会话记录 | 仅限会话记录位于 `claudeStatus.claudeHome` 中的 Claude Code 会话 |
+
+因此"% 很高但费用很低"通常意味着在其他电脑或 Claude 应用中有使用。
+订阅方案的费用是同样的令牌按 API 标价计算的金额，并非实际账单。
 
 ---
 
@@ -290,6 +303,7 @@ npx @vscode/vsce package   # → vscode-claude-status-<version>.vsix
 | Claude.ai 方案却不显示 % | 确认 `claudeStatus.rateLimitApi.enabled` 已开启。VS Code 低于 1.82 时无法获取（见[系统要求](#系统要求)） |
 | 方案识别错误 | 显式设置 `claudeStatus.claudeProvider`（[docs/PLANS.md](docs/PLANS.md)） |
 | 费用一直是 $0.00 | Claude Code 的数据不在 `~/.claude` — 用 `claudeStatus.claudeHome` 指定其位置 |
+| % 很高但费用很低 | % 包含其他电脑和 Claude 应用中的使用，费用只统计本机的 Claude Code — 见[统计范围](#统计范围) |
 | 费用与账单不一致 | 显示的是标价估算；可在 `claudeStatus.pricing.modelOverrides` 中设置你的费率 |
 
 ---
@@ -299,6 +313,7 @@ npx @vscode/vsce package   # → vscode-claude-status-<version>.vsix
 - [docs/](docs/README.md) — 规格说明、各方案行为、定价、完整设置参考（英文）
 - [CHANGELOG.md](CHANGELOG.md) — 各版本的变更
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 开发环境、测试、截图与发布流程
+- [SECURITY.md](SECURITY.md) — 漏洞报告方式；扩展读取、写入和发送的内容（英文）
 
 ## 相关项目
 

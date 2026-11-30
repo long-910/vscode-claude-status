@@ -1,0 +1,67 @@
+name: Bug report
+description: Something is shown wrong, missing, or the extension misbehaves
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [Troubleshooting](https://github.com/long-910/vscode-claude-status#troubleshooting) first.
+        **Never paste tokens or the contents of `.credentials.json`.**
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: input
+    id: statusbar
+    attributes:
+      label: Status bar text
+      description: Copy the status bar label exactly, e.g. `🤖 5h:45% 7d:32%` or `🤖 Not logged in`.
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Plan
+      options:
+        - Claude.ai Pro
+        - Claude.ai Max
+        - Claude.ai Team / Enterprise (seat-based)
+        - Claude.ai usage-based (e.g. usage-based Enterprise)
+        - Anthropic API key
+        - AWS Bedrock
+        - Other / not sure
+    validations:
+      required: true
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version
+      placeholder: e.g. 0.9.0
+    validations:
+      required: true
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code version (Help → About)
+      placeholder: e.g. 1.106.0
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: OS
+      options: [Windows, macOS, Linux, WSL / Remote]
+    validations:
+      required: true
+  - type: textarea
+    id: settings
+    attributes:
+      label: Non-default `claudeStatus.*` settings
+      description: From your settings.json, if any (e.g. `claudeProvider`, `claudeHome`, `rateLimitApi.enabled`).
+      render: jsonc
+  - type: textarea
+    id: logs
+    attributes:
+      label: Screenshot or logs
+      description: A screenshot of the dashboard / tooltip, or errors from Help → Toggle Developer Tools → Console.

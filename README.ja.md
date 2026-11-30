@@ -142,7 +142,7 @@ VS Code のライト・ダーク・ハイコントラストテーマに追従し
 
 **トークンコストはローカルで計算**します。読み取るのは `~/.claude/projects/**/*.jsonl`（または `claudeStatus.claudeHome`）
 だけで、何もアップロードしません。通信が必要なのは Claude.ai サブスクリプションのレート制限 % だけで、従量課金のプランでは
-API を一切呼びません。
+API を一切呼びません。拡張機能が読み書き・送信するものの一覧は [SECURITY.md](SECURITY.md)（英語）にあります。
 
 > [!NOTE]
 > **API コールは微量かつ Claude Code の使用中のみ発生します。**
@@ -156,6 +156,18 @@ API を一切呼びません。
 > **コストは概算です。** Anthropic の API 定価（2026-10-31 確認）で計算しています。個別契約の割引・シート料金・
 > パートナー（Bedrock / Vertex）の料金は含みません。組み込みの単価表より新しいモデルは同じファミリーの最新単価で概算します。
 > 正確な単価は `claudeStatus.pricing.modelOverrides` で設定できます — [docs/PRICING.md](docs/PRICING.md)（英語）参照。
+
+### 計測している範囲
+
+2種類の数値は取得元が異なるため、いつも連動するとは限りません。
+
+| | 取得元 | 対象 |
+|---|---|---|
+| **レート制限 %**（5h / 7d） | Anthropic（アカウント全体） | プランの上限にカウントされるすべての利用 — 全マシンの Claude Code と、Claude アプリ（Web・デスクトップ・モバイル） |
+| **コスト**（$） | **このマシン**の Claude Code トランスクリプト | `claudeStatus.claudeHome` にトランスクリプトがある Claude Code セッションのみ |
+
+そのため「% は高いのにコストは低い」場合は、たいてい別の PC や Claude アプリでの利用が原因です。
+サブスクリプションのコストは、同じトークンを API 定価で使った場合の金額で、実際の請求額ではありません。
 
 ---
 
@@ -294,6 +306,7 @@ npx @vscode/vsce package   # → vscode-claude-status-<version>.vsix
 | Claude.ai プランなのに % が出ない | `claudeStatus.rateLimitApi.enabled` がオンか確認。VS Code 1.82 未満では取得できません（[必要条件](#必要条件)） |
 | プランの判定が違う | `claudeStatus.claudeProvider` を明示的に指定（[docs/PLANS.md](docs/PLANS.md)） |
 | コストが $0.00 のまま | Claude Code のデータが `~/.claude` にない — `claudeStatus.claudeHome` でその場所を指定 |
+| % は高いのにコストが低い | % には他のマシンや Claude アプリでの利用も含まれ、コストはこのマシンの Claude Code だけ — [計測している範囲](#計測している範囲) を参照 |
 | 請求額とコストが違う | 表示は定価ベースの概算です。契約単価は `claudeStatus.pricing.modelOverrides` で設定 |
 
 ---
@@ -303,6 +316,7 @@ npx @vscode/vsce package   # → vscode-claude-status-<version>.vsix
 - [docs/](docs/README.md) — 仕様、プランごとの挙動、料金、設定の全リファレンス（英語）
 - [CHANGELOG.md](CHANGELOG.md) — リリースごとの変更点
 - [CONTRIBUTING.md](CONTRIBUTING.md) — 開発環境、テスト、スクリーンショット、リリース手順
+- [SECURITY.md](SECURITY.md) — 脆弱性の報告方法、拡張機能が読み書き・送信するもの（英語）
 
 ## 関連プロジェクト
 

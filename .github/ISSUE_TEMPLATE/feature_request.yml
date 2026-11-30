@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an idea or an improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: What are you trying to see or do, and what makes it hard today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Proposed solution
+      description: Where should it appear (status bar, tooltip, sidebar, dashboard, notification, setting)?
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Your plan
+      options:
+        - Claude.ai Pro
+        - Claude.ai Max
+        - Claude.ai Team / Enterprise (seat-based)
+        - Claude.ai usage-based (e.g. usage-based Enterprise)
+        - Anthropic API key
+        - AWS Bedrock
+        - Other / not sure

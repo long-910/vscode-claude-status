@@ -10,6 +10,10 @@ For user-facing documentation see [README.md](README.md).
 
 ## How to Contribute
 
+Bugs and ideas: open an [issue](https://github.com/long-910/vscode-claude-status/issues/new/choose) —
+the templates ask for your plan, versions and the status bar text. Security problems: please report
+them privately as described in [SECURITY.md](SECURITY.md).
+
 1. **Fork** the repository and create a branch:
    ```bash
    git checkout -b feat/my-feature

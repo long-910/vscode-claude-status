@@ -9,6 +9,14 @@ versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **SECURITY.md** — how to report a vulnerability privately, and everything the extension reads,
+  writes and sends (files, Keychain, network hosts).
+- **Issue templates** for bug reports (plan, versions, status bar text, settings) and feature requests.
+- **README: "What is measured"** — why the rate-limit % (whole account, all devices and Claude apps)
+  and the cost (this machine's Claude Code transcripts) can disagree, with a matching troubleshooting entry.
+
 ### Changed
 
 - **README (English / 日本語 / 中文) reorganized** — highlights and a quick start up front, a

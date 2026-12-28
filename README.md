@@ -146,7 +146,7 @@ set `claudeStatus.claudeProvider`. Details: [docs/PLANS.md](docs/PLANS.md).
 
 **Token cost is computed locally** from `~/.claude/projects/**/*.jsonl` (or `claudeStatus.claudeHome`).
 Nothing is uploaded. Only the rate-limit % of Claude.ai subscriptions needs the network; pay-as-you-go plans
-never call the API.
+never call the API. Everything the extension reads, writes and sends is listed in [SECURITY.md](SECURITY.md).
 
 > [!NOTE]
 > **API calls are minimal and only happen while Claude Code is active.**
@@ -163,6 +163,18 @@ never call the API.
 > seat fees and partner (Bedrock / Vertex) pricing are not included. Models newer than the built-in table are
 > estimated from their family's latest rate; set exact rates with `claudeStatus.pricing.modelOverrides` —
 > see [docs/PRICING.md](docs/PRICING.md).
+
+### What is measured
+
+The two kinds of numbers come from different places, so they do not always move together:
+
+| | Source | Covers |
+|---|---|---|
+| **Rate-limit %** (5h / 7d) | Anthropic, for your whole account | All Claude usage that counts toward your plan's limits — Claude Code on every machine, and the Claude apps (web, desktop, mobile) |
+| **Cost** ($) | Claude Code transcripts on **this machine** | Only Claude Code sessions whose transcripts are in `claudeStatus.claudeHome` |
+
+So a high % with a low cost usually means usage elsewhere — another computer, or chatting in the Claude app.
+Cost for a subscription is what the same tokens would cost at API prices, not what you are billed.
 
 ---
 
@@ -301,6 +313,7 @@ All settings live under `claudeStatus` in VS Code Settings. Full reference: [doc
 | No % shown on a Claude.ai plan | Is `claudeStatus.rateLimitApi.enabled` on? On VS Code older than 1.82 the % cannot be fetched — see [Requirements](#requirements). |
 | Wrong plan detected | Set `claudeStatus.claudeProvider` explicitly ([docs/PLANS.md](docs/PLANS.md)). |
 | Cost stays at $0.00 | Claude Code's data is not in `~/.claude` — point `claudeStatus.claudeHome` at it. |
+| % is high but cost is low | The % includes usage on other machines and in the Claude apps; cost counts only this machine's Claude Code — see [What is measured](#what-is-measured). |
 | Cost differs from your invoice | Figures are list-price estimates; set `claudeStatus.pricing.modelOverrides` for your rates. |
 
 ---
@@ -310,6 +323,7 @@ All settings live under `claudeStatus` in VS Code Settings. Full reference: [doc
 - [docs/](docs/README.md) — specifications, plan behaviour, pricing, the full settings reference
 - [CHANGELOG.md](CHANGELOG.md) — what changed in each release
 - [CONTRIBUTING.md](CONTRIBUTING.md) — development setup, tests, screenshots and releases
+- [SECURITY.md](SECURITY.md) — reporting a vulnerability; what the extension reads, writes and sends
 
 ## Related Projects
 

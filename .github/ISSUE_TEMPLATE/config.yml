@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/long-910/vscode-claude-status/security/advisories/new
+    about: Please report security issues privately — see SECURITY.md.
+  - name: Documentation
+    url: https://github.com/long-910/vscode-claude-status/blob/main/docs/README.md
+    about: Plans, pricing, every setting, and how each view works.
